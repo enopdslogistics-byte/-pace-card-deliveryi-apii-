@@ -15,7 +15,9 @@ from ..models import (ALLOWED_TRANSITIONS, Client, Delivery, DeliveryStatus,
 from ..schemas import (ClientCreate, ClientCreated, ClientOut, DeliveryOut, OpsDeliveryDetail,
                        OpsDeliveryPage, OpsSummary, StatusUpdate)
 from ..security import generate_api_key, hash_otp, hash_secret, require_admin
-from ..services import queue_webhook, set_status
+from .. import sms
+from ..models import FINAL_STATUSES
+from ..services import add_event, issue_otp, queue_otp_sms, queue_webhook, set_status
 
 router = APIRouter(prefix="/v1/ops", tags=["Pace operations (internal)"], dependencies=[Depends(require_admin)])
 
@@ -70,7 +72,7 @@ def ops_summary(db: DbDep, client_id: Optional[int] = None):
     by_status = {s.value: 0 for s in DeliveryStatus}
     for st, n in db.execute(q).all():
         by_status[st.value if isinstance(st, DeliveryStatus) else str(st)] = n
-    return OpsSummary(total=sum(by_status.values()), by_status=by_status)
+    return OpsSummary(total=sum(by_status.values()), by_status=by_status, sms_enabled=sms.sms_enabled())
 
 
 @router.get("/deliveries", response_model=OpsDeliveryPage, summary="All deliveries across clients (dispatch view)")
@@ -114,6 +116,21 @@ def delivery_detail(delivery_id: str, db: DbDep):
     data.client_name = d.client.name
     data.allowed_next = sorted(s.value for s in ALLOWED_TRANSITIONS[d.status])
     return data
+
+
+@router.post("/deliveries/{delivery_id}/resend-otp", summary="Send the cardholder a new delivery code")
+def ops_resend_otp(delivery_id: str, bg: BackgroundTasks, db: DbDep):
+    d = db.get(Delivery, delivery_id)
+    if d is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Delivery not found")
+    if d.status in FINAL_STATUSES:
+        raise HTTPException(status.HTTP_409_CONFLICT, f"Delivery is already '{d.status.value}'")
+    otp = issue_otp(d)
+    add_event(db, d, note="New delivery code sent to cardholder", actor="pace_ops")
+    db.commit()
+    queue_otp_sms(bg, d, otp)
+    return {"message": "A new delivery code has been sent to " + sms.mask_phone(d.cardholder_phone),
+            "sms_enabled": sms.sms_enabled()}
 
 
 @router.post("/deliveries/{delivery_id}/status", response_model=DeliveryOut,

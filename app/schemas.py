@@ -309,6 +309,7 @@ class ClientOut(BaseModel):
 class OpsSummary(BaseModel):
     total: int
     by_status: dict[str, int]
+    sms_enabled: bool = False
 
 
 class OpsDeliveryOut(DeliveryOut):

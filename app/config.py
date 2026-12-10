@@ -27,7 +27,10 @@ class Settings:
     bulk_limit: int = field(default_factory=lambda: int(_env("BULK_LIMIT", "500")))
     webhook_timeout_seconds: float = field(default_factory=lambda: float(_env("WEBHOOK_TIMEOUT_SECONDS", "10")))
     webhook_retries: int = field(default_factory=lambda: int(_env("WEBHOOK_RETRIES", "3")))
-    sms_sender_name: str = field(default_factory=lambda: _env("SMS_SENDER_NAME", "PaceDlvry"))
+    termii_api_key: str = field(default_factory=lambda: _env("TERMII_API_KEY", "").strip())
+    termii_sender_id: str = field(default_factory=lambda: _env("TERMII_SENDER_ID", "").strip())
+    termii_base_url: str = field(default_factory=lambda: _env("TERMII_BASE_URL", "https://api.ng.termii.com").strip())
+    termii_channel: str = field(default_factory=lambda: _env("TERMII_CHANNEL", "dnd").strip())
 
     @property
     def is_production(self) -> bool:
