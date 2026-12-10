@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pace Delivery — Operations</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--text:#1b1f24;--muted:#5f6b7a;--line:#e3e7ec;--brand:#0f5c4c;--brand-2:#e6f2ef;--danger:#b42318;--danger-bg:#fdecea;--radius:10px}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;color:var(--text)}
+button:hover{border-color:#c4ccd6}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+button.primary:hover{background:#0b4a3d}
+button.danger{color:var(--danger);border-color:#f3c4bf}
+button:disabled{opacity:.6;cursor:default}
+input,select,textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid #9fd4c7;border-color:var(--brand)}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+.hidden{display:none!important}
+header{background:var(--brand);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header .logo{font-weight:600;font-size:17px;letter-spacing:.2px}
+header .logo small{font-weight:400;opacity:.8;margin-left:6px}
+header nav{display:flex;gap:4px;margin-left:12px}
+header nav button{background:transparent;border:0;color:#d5ece6;padding:6px 12px}
+header nav button.active{background:rgba(255,255,255,.16);color:#fff}
+header .right{margin-left:auto}
+header .right button{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+main{max-width:1200px;margin:0 auto;padding:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;cursor:pointer}
+.stat:hover{border-color:#c4ccd6}
+.stat .n{font-size:26px;font-weight:600}
+.stat .l{font-size:13px;color:var(--muted)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.filters input{flex:2;min-width:200px}
+.filters select{flex:1;min-width:150px;width:auto}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.4px;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#f8faf9}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px}
+.muted{color:var(--muted)}
+.badge{display:inline-block;font-size:12px;font-weight:500;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.s-pending{background:#eef0f3;color:#3d4652}
+.s-picked_up,.s-in_transit{background:#e8f0fd;color:#1849a9}
+.s-out_for_delivery{background:#fef4e6;color:#93370d}
+.s-delivered{background:#e7f6ec;color:#05603a}
+.s-failed_attempt{background:#fdecea;color:#b42318}
+.s-returned{background:#f3e8fd;color:#5925a3}
+.s-cancelled{background:#eef0f3;color:#667085}
+.pager{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:12px;font-size:14px}
+.empty{text-align:center;padding:40px;color:var(--muted)}
+.overlay{position:fixed;inset:0;background:rgba(16,24,40,.45);display:flex;justify-content:flex-end;z-index:10}
+.drawer{background:#fff;width:min(560px,100%);height:100%;overflow-y:auto;padding:20px 22px}
+.drawer h2{margin:0 0 2px;font-size:20px}
+.drawer h3{font-size:14px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);margin:22px 0 8px;font-weight:600}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:6px 12px;font-size:14px}
+.kv div:nth-child(odd){color:var(--muted)}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{position:relative;padding:0 0 14px 22px;font-size:14px}
+.timeline li:before{content:"";position:absolute;left:5px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--brand)}
+.timeline li:after{content:"";position:absolute;left:9px;top:17px;bottom:0;width:1px;background:var(--line)}
+.timeline li:last-child:after{display:none}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.form{background:var(--bg);border-radius:var(--radius);padding:12px 14px;margin-top:10px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.msg{padding:10px 12px;border-radius:8px;font-size:14px;margin:10px 0}
+.msg.err{background:var(--danger-bg);color:var(--danger)}
+.msg.ok{background:var(--brand-2);color:var(--brand)}
+.keybox{background:#fffbea;border:1px solid #f5d77a;border-radius:8px;padding:12px;margin-top:10px}
+.keybox code{display:block;word-break:break-all;font-size:14px;margin:6px 0 10px}
+.login{max-width:400px;margin:12vh auto}
+.login h1{font-size:22px;margin:0 0 4px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;flex-wrap:wrap}
+.toolbar h1{font-size:20px;margin:0}
+.close{float:right;border:0;font-size:22px;line-height:1;padding:2px 8px}
+@media (max-width:640px){main{padding:12px}.kv{grid-template-columns:1fr}.kv div:nth-child(odd){margin-top:6px}.row2{grid-template-columns:1fr}header nav{margin-left:0}}
+</style>
+</head>
+<body>
+
+<section id="loginView" class="login card hidden">
+  <h1>Pace Delivery operations</h1>
+  <p class="muted">Sign in with the Pace admin key.</p>
+  <form id="loginForm">
+    <label for="adminKey">Admin key</label>
+    <input id="adminKey" type="password" autocomplete="current-password" required>
+    <div id="loginErr" class="msg err hidden"></div>
+    <button class="primary" style="margin-top:14px;width:100%">Sign in</button>
+  </form>
+</section>
+
+<div id="appView" class="hidden">
+  <header>
+    <div class="logo">Pace Delivery<small>Card delivery operations</small></div>
+    <nav>
+      <button data-tab="deliveries" class="active">Deliveries</button>
+      <button data-tab="clients">Clients</button>
+    </nav>
+    <div class="right"><button id="logoutBtn">Sign out</button></div>
+  </header>
+
+  <main>
+    <section id="tab-deliveries">
+      <div class="stats" id="stats"></div>
+      <div class="card">
+        <div class="filters">
+          <input id="fSearch" placeholder="Search by delivery ID, bank reference, name or phone">
+          <select id="fStatus"><option value="">All statuses</option></select>
+          <select id="fClient"><option value="">All clients</option></select>
+          <button id="refreshBtn">Refresh</button>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Delivery ID</th><th>Bank reference</th><th>Cardholder</th><th>Phone</th><th>Location</th><th>Status</th><th>Attempts</th><th>Created</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div id="emptyRows" class="empty hidden">No deliveries match these filters.</div>
+        <div class="pager"><span id="pageInfo" class="muted"></span><button id="prevBtn">Previous</button><button id="nextBtn">Next</button></div>
+      </div>
+    </section>
+
+    <section id="tab-clients" class="hidden">
+      <div class="toolbar"><h1>Clients</h1></div>
+      <div class="card" style="margin-bottom:16px">
+        <form id="newClientForm" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+          <div style="flex:1;min-width:220px"><label for="newClientName" style="margin-top:0">Add a client (bank or business)</label><input id="newClientName" placeholder="Business name" required minlength="2"></div>
+          <button class="primary">Create client and API key</button>
+        </form>
+        <div id="clientMsg"></div>
+      </div>
+      <div class="card tablewrap">
+        <table>
+          <thead><tr><th>ID</th><th>Name</th><th>API key starts with</th><th>Webhook</th><th>Status</th><th>Created</th><th></th></tr></thead>
+          <tbody id="clientRows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="overlay" class="overlay hidden"><div class="drawer" id="drawer"></div></div>
+
+<script>
+"use strict";
+const LABELS = {pending:"Pending", picked_up:"Picked up", in_transit:"In transit", out_for_delivery:"Out for delivery",
+  delivered:"Delivered", failed_attempt:"Failed attempt", returned:"Returned", cancelled:"Cancelled"};
+const FAIL_REASONS = ["Cardholder not available","Wrong or incomplete address","Phone unreachable","Cardholder refused the card","Could not verify identity","Other"];
+const ID_TYPES = ["NIN","Driver's licence","International passport","Voter's card","Bank ID","Other"];
+const PAGE_SIZE = 25;
+let adminKey = sessionStorage.getItem("paceAdminKey") || "";
+let page = 1, clients = [], searchTimer = null;
+
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const badge = (s) => `<span class="badge s-${esc(s)}">${esc(LABELS[s] || s)}</span>`;
+function fmt(dt){
+  if(!dt) return "";
+  const s = /[zZ]|[+-]\d\d:?\d\d$/.test(dt) ? dt : dt + "Z";
+  return new Date(s).toLocaleString("en-GB",{timeZone:"Africa/Lagos",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+}
+function errText(body, status){
+  const d = body && body.detail;
+  if(typeof d === "string") return d;
+  if(Array.isArray(d)) return d.map(x => ((x.loc||[]).slice(1).join(".") || "field") + ": " + x.msg).join("; ");
+  if(d && d.message) return d.message;
+  return "Something went wrong (error " + status + ")";
+}
+async function api(path, opts = {}){
+  const res = await fetch(path, {...opts, headers:{"X-Admin-Key":adminKey,"Content-Type":"application/json"}});
+  let body = null; try { body = await res.json(); } catch(e) {}
+  if(res.status === 401){ signOut("Your admin key was rejected. Sign in again."); throw new Error("Signed out"); }
+  if(!res.ok) throw new Error(errText(body, res.status));
+  return body;
+}
+
+function showLogin(msg){
+  $("appView").classList.add("hidden"); $("loginView").classList.remove("hidden");
+  $("loginErr").classList.toggle("hidden", !msg); $("loginErr").textContent = msg || "";
+  $("adminKey").value = ""; $("adminKey").focus();
+}
+function signOut(msg){ adminKey = ""; sessionStorage.removeItem("paceAdminKey"); closeDrawer(); showLogin(msg); }
+$("logoutBtn").onclick = () => signOut();
+$("loginForm").onsubmit = async (e) => {
+  e.preventDefault();
+  adminKey = $("adminKey").value.trim();
+  try { await api("/v1/ops/summary"); sessionStorage.setItem("paceAdminKey", adminKey); startApp(); }
+  catch(err){ if(err.message !== "Signed out") showLogin(err.message); }
+};
+
+document.querySelectorAll("header nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("header nav button").forEach(x => x.classList.toggle("active", x === b));
+  $("tab-deliveries").classList.toggle("hidden", b.dataset.tab !== "deliveries");
+  $("tab-clients").classList.toggle("hidden", b.dataset.tab !== "clients");
+  if(b.dataset.tab === "clients") loadClients(); else refreshAll();
+});
+
+async function startApp(){
+  $("loginView").classList.add("hidden"); $("appView").classList.remove("hidden");
+  if($("fStatus").options.length === 1)
+    for(const [v,l] of Object.entries(LABELS)) $("fStatus").add(new Option(l, v));
+  await loadClients(true);
+  refreshAll();
+}
+
+async function refreshAll(){ await Promise.all([loadStats(), loadDeliveries()]); }
+
+async function loadStats(){
+  try {
+    const cid = $("fClient").value;
+    const s = await api("/v1/ops/summary" + (cid ? "?client_id=" + encodeURIComponent(cid) : ""));
+    const b = s.by_status;
+    const cards = [
+      ["", "All deliveries", s.total],
+      ["pending", "Awaiting pickup", b.pending],
+      ["out_for_delivery", "Out for delivery", b.out_for_delivery],
+      ["in_transit", "In transit", b.in_transit + b.picked_up],
+      ["delivered", "Delivered", b.delivered],
+      ["failed_attempt", "Failed attempts", b.failed_attempt],
+      ["returned", "Returned", b.returned],
+    ];
+    $("stats").innerHTML = cards.map(([st,l,n]) => `<div class="stat" data-status="${st}"><div class="n">${n}</div><div class="l">${esc(l)}</div></div>`).join("");
+    $("stats").querySelectorAll(".stat").forEach(el => el.onclick = () => { $("fStatus").value = el.dataset.status; page = 1; loadDeliveries(); });
+  } catch(e) {}
+}
+
+async function loadDeliveries(){
+  const p = new URLSearchParams({page, page_size: PAGE_SIZE});
+  if($("fStatus").value) p.set("status", $("fStatus").value);
+  if($("fClient").value) p.set("client_id", $("fClient").value);
+  if($("fSearch").value.trim()) p.set("q", $("fSearch").value.trim());
+  try {
+    const data = await api("/v1/ops/deliveries?" + p);
+    $("rows").innerHTML = data.items.map(d => `
+      <tr data-id="${esc(d.id)}">
+        <td class="mono">${esc(d.id)}</td><td>${esc(d.bank_reference)}</td><td>${esc(d.cardholder_name)}</td>
+        <td class="muted">${esc(d.cardholder_phone)}</td><td>${esc(d.city)}, ${esc(d.state)}</td>
+        <td>${badge(d.status)}</td><td>${d.attempts}</td><td class="muted">${esc(fmt(d.created_at))}</td>
+      </tr>`).join("");
+    $("rows").querySelectorAll("tr").forEach(tr => tr.onclick = () => openDelivery(tr.dataset.id));
+    $("emptyRows").classList.toggle("hidden", data.items.length > 0);
+    const pages = Math.max(1, Math.ceil(data.total / PAGE_SIZE));
+    $("pageInfo").textContent = `Page ${data.page} of ${pages} · ${data.total} deliveries`;
+    $("prevBtn").disabled = page <= 1; $("nextBtn").disabled = page >= pages;
+  } catch(e) { if(e.message !== "Signed out") { $("rows").innerHTML = ""; $("emptyRows").classList.remove("hidden"); $("emptyRows").textContent = e.message; } }
+}
+$("prevBtn").onclick = () => { if(page > 1){ page--; loadDeliveries(); } };
+$("nextBtn").onclick = () => { page++; loadDeliveries(); };
+$("refreshBtn").onclick = refreshAll;
+$("fStatus").onchange = () => { page = 1; loadDeliveries(); };
+$("fClient").onchange = () => { page = 1; refreshAll(); };
+$("fSearch").oninput = () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => { page = 1; loadDeliveries(); }, 350); };
+
+function closeDrawer(){ $("overlay").classList.add("hidden"); $("drawer").innerHTML = ""; }
+$("overlay").onclick = (e) => { if(e.target === $("overlay")) closeDrawer(); };
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeDrawer(); });
+
+async function openDelivery(id, notice){
+  $("overlay").classList.remove("hidden");
+  $("drawer").innerHTML = `<p class="muted">Loading…</p>`;
+  let d;
+  try { d = await api("/v1/ops/deliveries/" + encodeURIComponent(id)); }
+  catch(e){ $("drawer").innerHTML = `<button class="close" aria-label="Close">×</button><div class="msg err">${esc(e.message)}</div>`; $("drawer").querySelector(".close").onclick = closeDrawer; return; }
+  const addr = [d.address_line1, d.address_line2, d.landmark ? "Landmark: " + d.landmark : "", [d.city, d.lga].filter(Boolean).join(", "), d.state].filter(Boolean);
+  const actions = d.allowed_next.filter(s => s !== "cancelled");
+  $("drawer").innerHTML = `
+    <button class="close" aria-label="Close">×</button>
+    <h2>${esc(d.cardholder_name)}</h2>
+    <div class="muted mono">${esc(d.id)}</div>
+    <div style="margin:10px 0">${badge(d.status)} <span class="muted" style="font-size:13px;margin-left:6px">Attempts: ${d.attempts}</span></div>
+    ${notice ? `<div class="msg ok">${esc(notice)}</div>` : ""}
+    <h3>Update status</h3>
+    ${actions.length ? `<div class="actions">${actions.map(s => `<button data-next="${s}" class="${s === "delivered" ? "primary" : s === "returned" ? "danger" : ""}">${esc(LABELS[s])}</button>`).join("")}</div>` : `<p class="muted">This delivery is finished. No further updates.</p>`}
+    <div id="actionForm"></div>
+    <h3>Cardholder</h3>
+    <div class="kv">
+      <div>Phone</div><div>${esc(d.cardholder_phone)}</div>
+      <div>Email</div><div>${esc(d.cardholder_email || "—")}</div>
+      <div>Address</div><div>${addr.map(esc).join("<br>")}</div>
+      <div>Preferred date</div><div>${esc(d.preferred_delivery_date || "Any")}</div>
+      <div>Instructions</div><div>${esc(d.instructions || "—")}</div>
+    </div>
+    <h3>Card</h3>
+    <div class="kv">
+      <div>Client</div><div>${esc(d.client_name || d.client_id)}</div>
+      <div>Bank reference</div><div>${esc(d.bank_reference)}</div>
+      <div>Card reference</div><div>${esc(d.card_reference)}</div>
+      <div>Card</div><div>${esc(d.card_type || "Card")} ending ${esc(d.card_last4)}</div>
+      <div>Return to</div><div>${esc(d.return_branch || "The bank")}</div>
+    </div>
+    ${d.proof ? `<h3>Proof of delivery</h3>
+    <div class="kv">
+      <div>Received by</div><div>${esc(d.proof.recipient_name)}</div>
+      <div>ID</div><div>${esc([d.proof.recipient_id_type, d.proof.recipient_id_last4 ? "ending " + d.proof.recipient_id_last4 : ""].filter(Boolean).join(" ") || "—")}</div>
+      <div>OTP verified</div><div>${d.proof.otp_verified ? "Yes" : "No"}</div>
+      <div>Location</div><div>${d.proof.latitude != null ? esc(d.proof.latitude.toFixed(5) + ", " + d.proof.longitude.toFixed(5)) : "—"}</div>
+      <div>Delivered at</div><div>${esc(fmt(d.proof.delivered_at))}</div>
+    </div>` : ""}
+    <h3>Tracking history</h3>
+    <ul class="timeline">${d.events.slice().reverse().map(ev => `
+      <li><div>${badge(ev.status)} <span class="muted" style="font-size:13px">${esc(fmt(ev.created_at))}</span></div>
+      ${ev.note ? `<div>${esc(ev.note)}</div>` : ""}
+      <div class="muted" style="font-size:12px">by ${esc(ev.actor === "client" ? "bank" : ev.actor === "pace_ops" ? "Pace" : ev.actor)}</div></li>`).join("")}</ul>`;
+  $("drawer").querySelector(".close").onclick = closeDrawer;
+  $("drawer").querySelectorAll("[data-next]").forEach(b => b.onclick = () => showActionForm(d, b.dataset.next));
+}
+
+function showActionForm(d, next){
+  let fields = "";
+  if(next === "delivered") fields = `
+    <div class="row2">
+      <div><label for="aOtp">Delivery code (OTP) from cardholder</label><input id="aOtp" inputmode="numeric" maxlength="6" pattern="\\d{6}" required placeholder="6 digits"></div>
+      <div><label for="aName">Received by (full name)</label><input id="aName" required value="${esc(d.cardholder_name)}"></div>
+      <div><label for="aIdType">ID checked</label><select id="aIdType"><option value="">None</option>${ID_TYPES.map(t => `<option>${esc(t)}</option>`).join("")}</select></div>
+      <div><label for="aIdLast4">Last 4 characters of ID</label><input id="aIdLast4" maxlength="4"></div>
+    </div>`;
+  else if(next === "failed_attempt") fields = `
+    <label for="aReason">Reason</label><select id="aReason">${FAIL_REASONS.map(r => `<option>${esc(r)}</option>`).join("")}</select>`;
+  $("actionForm").innerHTML = `
+    <form class="form" id="statusForm">
+      <strong>Mark as ${esc(LABELS[next].toLowerCase())}</strong>
+      ${fields}
+      <label for="aNote">Note (optional)</label><textarea id="aNote" rows="2" maxlength="500"></textarea>
+      <label style="display:flex;gap:8px;align-items:center;color:var(--text)"><input type="checkbox" id="aGps" style="width:auto"> Attach my current location</label>
+      <div id="aErr" class="msg err hidden"></div>
+      <div class="actions" style="margin-top:10px"><button class="primary" id="aSubmit">Confirm</button><button type="button" id="aCancel">Cancel</button></div>
+    </form>`;
+  $("aCancel").onclick = () => $("actionForm").innerHTML = "";
+  $("statusForm").onsubmit = async (e) => {
+    e.preventDefault();
+    const body = {status: next};
+    const note = $("aNote").value.trim(); if(note) body.note = note;
+    if(next === "delivered"){
+      body.otp = $("aOtp").value.trim(); body.recipient_name = $("aName").value.trim();
+      if($("aIdType").value) body.recipient_id_type = $("aIdType").value;
+      if($("aIdLast4").value.trim()) body.recipient_id_last4 = $("aIdLast4").value.trim();
+    }
+    if(next === "failed_attempt") body.failure_reason = $("aReason").value;
+    $("aSubmit").disabled = true;
+    try {
+      if($("aGps").checked){
+        const pos = await new Promise((ok, no) => navigator.geolocation ? navigator.geolocation.getCurrentPosition(ok, no, {timeout:10000}) : no(new Error("Location not available")))
+          .catch(() => null);
+        if(pos){ body.latitude = pos.coords.latitude; body.longitude = pos.coords.longitude; }
+      }
+      await api("/v1/ops/deliveries/" + encodeURIComponent(d.id) + "/status", {method:"POST", body: JSON.stringify(body)});
+      openDelivery(d.id, "Status updated to " + LABELS[next].toLowerCase() + ". The bank has been notified.");
+      refreshAll();
+    } catch(err){
+      if(err.message === "Signed out") return;
+      $("aErr").textContent = err.message; $("aErr").classList.remove("hidden"); $("aSubmit").disabled = false;
+    }
+  };
+  $("actionForm").scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+async function loadClients(quiet){
+  try {
+    clients = await api("/v1/ops/clients");
+    const cur = $("fClient").value;
+    $("fClient").innerHTML = `<option value="">All clients</option>` + clients.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
+    $("fClient").value = cur;
+    $("clientRows").innerHTML = clients.length ? clients.map(c => `
+      <tr style="cursor:default"><td>${c.id}</td><td>${esc(c.name)}</td><td class="mono">${esc(c.api_key_prefix)}…</td>
+      <td class="muted">${c.webhook_url ? "Set" : "Not set"}</td>
+      <td>${c.is_active ? `<span class="badge s-delivered">Active</span>` : `<span class="badge s-failed_attempt">Blocked</span>`}</td>
+      <td class="muted">${esc(fmt(c.created_at))}</td>
+      <td>${c.is_active ? `<button class="danger" data-block="${c.id}">Block</button>` : `<button data-unblock="${c.id}">Unblock</button>`}</td></tr>`).join("")
+      : `<tr><td colspan="7" class="empty">No clients yet.</td></tr>`;
+    $("clientRows").querySelectorAll("[data-block]").forEach(b => b.onclick = async () => {
+      const c = clients.find(x => x.id == b.dataset.block);
+      if(!confirmInline(b, "Block " + c.name + "?")) return;
+      await api(`/v1/ops/clients/${c.id}/deactivate`, {method:"POST"}); loadClients();
+    });
+    $("clientRows").querySelectorAll("[data-unblock]").forEach(b => b.onclick = async () => {
+      await api(`/v1/ops/clients/${b.dataset.unblock}/activate`, {method:"POST"}); loadClients();
+    });
+  } catch(e){ if(!quiet && e.message !== "Signed out") $("clientMsg").innerHTML = `<div class="msg err">${esc(e.message)}</div>`; }
+}
+function confirmInline(btn, text){
+  if(btn.dataset.armed){ return true; }
+  btn.dataset.armed = "1"; btn.textContent = "Click again to confirm";
+  setTimeout(() => { if(btn.isConnected){ delete btn.dataset.armed; btn.textContent = "Block"; } }, 4000);
+  return false;
+}
+$("newClientForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const name = $("newClientName").value.trim();
+  try {
+    const c = await api("/v1/ops/clients", {method:"POST", body: JSON.stringify({name})});
+    $("newClientName").value = "";
+    $("clientMsg").innerHTML = `<div class="keybox"><strong>${esc(c.name)} created.</strong> Copy this API key now. It will not be shown again.
+      <code class="mono" id="newKey">${esc(c.api_key)}</code><button type="button" id="copyKey">Copy key</button></div>`;
+    $("copyKey").onclick = async () => { try { await navigator.clipboard.writeText(c.api_key); $("copyKey").textContent = "Copied"; } catch(err){ $("copyKey").textContent = "Select and copy the key above"; } };
+    loadClients();
+  } catch(err){ if(err.message !== "Signed out") $("clientMsg").innerHTML = `<div class="msg err">${esc(err.message)}</div>`; }
+};
+
+if(adminKey) api("/v1/ops/summary").then(startApp).catch(err => { if(err.message !== "Signed out") showLogin(err.message); });
+else showLogin();
+</script>
+</body>
+</html>

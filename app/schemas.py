@@ -296,6 +296,43 @@ class ClientCreated(BaseModel):
     api_key: str = Field(description="Shown ONCE. Give it to the client securely.")
 
 
+class ClientOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    name: str
+    api_key_prefix: str
+    is_active: bool
+    webhook_url: Optional[str]
+    created_at: datetime
+
+
+class OpsSummary(BaseModel):
+    total: int
+    by_status: dict[str, int]
+
+
+class OpsDeliveryOut(DeliveryOut):
+    client_id: int
+
+
+class OpsDeliveryPage(BaseModel):
+    items: list[OpsDeliveryOut]
+    page: int
+    page_size: int
+    total: int
+
+
+class OpsEventOut(EventOut):
+    actor: str
+
+
+class OpsDeliveryDetail(OpsDeliveryOut):
+    client_name: Optional[str] = None
+    allowed_next: list[str] = []
+    events: list[OpsEventOut] = []
+    proof: Optional[ProofOut] = None
+
+
 class StatusUpdate(BaseModel):
     """Used by Pace staff / the rider app to move a delivery along."""
     model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")

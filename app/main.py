@@ -1,7 +1,9 @@
 import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.responses import FileResponse, RedirectResponse
 
 from .database import Base, engine
 from .routers import deliveries, ops, reports, webhook_settings
@@ -44,3 +46,21 @@ app.include_router(ops.router)
 @app.get("/health", tags=["Health"], summary="Service health check")
 def health():
     return {"status": "ok"}
+
+
+_DASHBOARD = Path(__file__).parent / "static" / "dashboard.html"
+
+
+@app.get("/", include_in_schema=False)
+def root():
+    return RedirectResponse("/dashboard")
+
+
+@app.get("/dashboard", include_in_schema=False)
+def dashboard():
+    return FileResponse(_DASHBOARD, media_type="text/html", headers={
+        "Cache-Control": "no-store",
+        "X-Frame-Options": "DENY",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "no-referrer",
+    })
