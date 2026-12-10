@@ -4,146 +4,280 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Pace Delivery — Operations</title>
+<meta name="theme-color" content="#1f1e1f">
+<title>PDS Logistics · Operations Console</title>
+<link rel="icon" href="/static/pace-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f5f6f8;--card:#fff;--text:#1b1f24;--muted:#5f6b7a;--line:#e3e7ec;--brand:#0f5c4c;--brand-2:#e6f2ef;--danger:#b42318;--danger-bg:#fdecea;--radius:10px}
+:root{--orange:#f37135;--orange-d:#d85a20;--orange-t:#fdeee6;--green:#0a9752;--green-t:#e3f4eb;--ink:#1f1e1f;--char:#373435;--text:#1f1e1f;--muted:#6b6768;--line:#ebe8e6;--bg:#f7f6f4;--card:#fff;--red:#c8372d;--red-t:#fdecea;--blue:#2457c5;--blue-t:#e9effc;--violet:#6941c6;--violet-t:#f1ebfd;--r:14px}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;color:var(--text)}
-button:hover{border-color:#c4ccd6}
-button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
-button.primary:hover{background:#0b4a3d}
-button.danger{color:var(--danger);border-color:#f3c4bf}
-button:disabled{opacity:.6;cursor:default}
-input,select,textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;width:100%}
-input:focus,select:focus,textarea:focus{outline:2px solid #9fd4c7;border-color:var(--brand)}
-label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+html,body{height:100%}
+body{margin:0;font:14px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 16px;font-weight:500;transition:background .15s,border-color .15s}
+button:hover{border-color:#d6d1ce;background:#fbfaf9}
+button.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+button.primary:hover{background:var(--orange-d);border-color:var(--orange-d)}
+button.success{background:var(--green);border-color:var(--green);color:#fff}
+button.success:hover{background:#087e45}
+button.danger{color:var(--red);border-color:#f1c9c5}
+button:disabled{opacity:.55;cursor:default}
+input,select,textarea{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(243,113,53,.18);border-color:var(--orange)}
+label{display:block;font-size:12.5px;font-weight:500;color:var(--muted);margin:12px 0 5px}
 .hidden{display:none!important}
-header{background:var(--brand);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-header .logo{font-weight:600;font-size:17px;letter-spacing:.2px}
-header .logo small{font-weight:400;opacity:.8;margin-left:6px}
-header nav{display:flex;gap:4px;margin-left:12px}
-header nav button{background:transparent;border:0;color:#d5ece6;padding:6px 12px}
-header nav button.active{background:rgba(255,255,255,.16);color:#fff}
-header .right{margin-left:auto}
-header .right button{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
-main{max-width:1200px;margin:0 auto;padding:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;cursor:pointer}
-.stat:hover{border-color:#c4ccd6}
-.stat .n{font-size:26px;font-weight:600}
-.stat .l{font-size:13px;color:var(--muted)}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.filters input{flex:2;min-width:200px}
-.filters select{flex:1;min-width:150px;width:auto}
-.tablewrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:left;font-weight:500;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.4px;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
-tbody tr{cursor:pointer}
-tbody tr:hover{background:#f8faf9}
-.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px}
 .muted{color:var(--muted)}
-.badge{display:inline-block;font-size:12px;font-weight:500;padding:2px 9px;border-radius:999px;white-space:nowrap}
-.s-pending{background:#eef0f3;color:#3d4652}
-.s-picked_up,.s-in_transit{background:#e8f0fd;color:#1849a9}
-.s-out_for_delivery{background:#fef4e6;color:#93370d}
-.s-delivered{background:#e7f6ec;color:#05603a}
-.s-failed_attempt{background:#fdecea;color:#b42318}
-.s-returned{background:#f3e8fd;color:#5925a3}
-.s-cancelled{background:#eef0f3;color:#667085}
-.pager{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:12px;font-size:14px}
-.empty{text-align:center;padding:40px;color:var(--muted)}
-.overlay{position:fixed;inset:0;background:rgba(16,24,40,.45);display:flex;justify-content:flex-end;z-index:10}
-.drawer{background:#fff;width:min(560px,100%);height:100%;overflow-y:auto;padding:20px 22px}
-.drawer h2{margin:0 0 2px;font-size:20px}
-.drawer h3{font-size:14px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);margin:22px 0 8px;font-weight:600}
-.kv{display:grid;grid-template-columns:140px 1fr;gap:6px 12px;font-size:14px}
+
+/* Login */
+.login{display:grid;grid-template-columns:1.1fr 1fr;min-height:100vh}
+.login .brand{background:var(--ink);color:#fff;padding:48px 56px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.login .brand:after{content:"";position:absolute;right:-120px;bottom:-120px;width:360px;height:360px;border-radius:50%;border:56px solid rgba(243,113,53,.14)}
+.logo-tile{display:inline-block;background:var(--orange);border-radius:12px;padding:6px;line-height:0}
+.logo-tile img{height:54px;border-radius:6px}
+.login h1{font-size:38px;line-height:1.15;letter-spacing:-.6px;margin:0 0 14px;font-weight:700;max-width:460px}
+.login h1 span{color:var(--orange)}
+.login .lead{color:#c9c5c3;max-width:440px;font-size:15px}
+.feat{display:flex;gap:12px;align-items:flex-start;margin:14px 0;color:#e6e2e0}
+.feat i{flex:none;width:30px;height:30px;border-radius:8px;background:rgba(10,151,82,.18);display:grid;place-items:center;color:#4fd196}
+.login .form-side{display:grid;place-items:center;padding:40px 24px}
+.login form{width:100%;max-width:380px}
+.login form h2{font-size:24px;margin:0 0 6px;letter-spacing:-.3px}
+.login .foot{font-size:12px;color:#8d8886}
+
+/* Shell */
+.shell{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+aside{background:var(--ink);color:#d9d5d3;padding:22px 16px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+aside .logo-tile img{height:44px}
+aside .org{margin:14px 6px 26px;font-size:12px;color:#9b9694;line-height:1.4}
+aside .org b{display:block;color:#fff;font-size:13.5px;font-weight:600}
+.nav-label{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:#7d7876;margin:0 10px 8px}
+aside nav button{display:flex;align-items:center;gap:12px;width:100%;background:transparent;border:0;color:#d9d5d3;padding:11px 12px;border-radius:10px;margin-bottom:4px;text-align:left;position:relative}
+aside nav button:hover{background:rgba(255,255,255,.06)}
+aside nav button.active{background:rgba(243,113,53,.14);color:#fff}
+aside nav button.active:before{content:"";position:absolute;left:-16px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--orange)}
+aside nav svg{width:18px;height:18px;flex:none}
+aside .side-foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.08);padding-top:16px}
+aside .side-foot button{width:100%;background:transparent;border-color:rgba(255,255,255,.16);color:#fff}
+aside .side-foot button:hover{background:rgba(255,255,255,.06)}
+.status-dot{display:flex;align-items:center;gap:8px;font-size:12px;color:#9b9694;margin:0 4px 12px}
+.status-dot:before{content:"";width:8px;height:8px;border-radius:50%;background:#2fd17f;box-shadow:0 0 0 3px rgba(47,209,127,.18)}
+.content{min-width:0}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 32px 6px;flex-wrap:wrap}
+.topbar h1{font-size:24px;letter-spacing:-.4px;margin:0;font-weight:700}
+.topbar .sub{color:var(--muted);margin-top:2px}
+.clock{font-size:12.5px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;white-space:nowrap}
+main{padding:18px 32px 40px;max-width:1320px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 2px rgba(31,30,31,.04)}
+
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px;margin-bottom:20px}
+.kpi{padding:14px 16px;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.kpi:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(31,30,31,.07)}
+.kpi.sel{border-color:var(--orange);box-shadow:0 0 0 3px rgba(243,113,53,.14)}
+.kpi .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;margin-bottom:12px}
+.kpi .ic svg{width:18px;height:18px}
+.kpi .n{font-size:26px;font-weight:700;letter-spacing:-.6px;line-height:1.1}
+.kpi .l{color:var(--muted);font-size:13px;margin-top:2px}
+
+/* Table */
+.panel-head{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.panel-head h2{font-size:16px;margin:0;font-weight:600;margin-right:auto}
+.search{position:relative;min-width:260px;flex:1;max-width:380px}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#9b9694}
+.search input{padding-left:36px}
+.panel-head select{width:auto;min-width:150px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:500;color:var(--muted);font-size:12px;padding:12px 18px;background:#fcfbfa;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:13px 18px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:middle}
+tbody tr{cursor:pointer;transition:background .1s}
+tbody tr:hover{background:#fdf8f5}
+tbody tr:last-child td{border-bottom:0}
+.who{display:flex;align-items:center;gap:11px}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--char);background:#f1eeec;flex:none}
+.who b{display:block;font-weight:500}
+.who small{color:var(--muted);font-size:12px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.badge:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.s-pending{background:#f1eeec;color:#5b5657}
+.s-picked_up,.s-in_transit{background:var(--blue-t);color:var(--blue)}
+.s-out_for_delivery{background:var(--orange-t);color:#b9481a}
+.s-delivered{background:var(--green-t);color:#087a43}
+.s-failed_attempt{background:var(--red-t);color:var(--red)}
+.s-returned{background:var(--violet-t);color:var(--violet)}
+.s-cancelled{background:#f1eeec;color:#8d8886}
+.pager{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 18px;border-top:1px solid var(--line);font-size:13px}
+.pager div{display:flex;gap:8px}
+.empty{text-align:center;padding:56px 20px;color:var(--muted)}
+.empty b{display:block;color:var(--text);font-size:15px;margin-bottom:4px}
+
+/* Drawer */
+.overlay{position:fixed;inset:0;background:rgba(20,19,20,.42);display:flex;justify-content:flex-end;z-index:20;backdrop-filter:blur(2px)}
+.drawer{background:#fff;width:min(600px,100%);height:100%;overflow-y:auto;box-shadow:-12px 0 40px rgba(0,0,0,.12)}
+.dh{padding:22px 26px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:1}
+.dh h2{margin:0;font-size:21px;letter-spacing:-.3px}
+.db{padding:6px 26px 30px}
+.close{float:right;border:0;background:#f4f2f0;width:34px;height:34px;border-radius:50%;padding:0;font-size:18px;line-height:1}
+.sec{margin-top:22px}
+.sec h3{font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin:0 0 10px;font-weight:600}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 14px}
 .kv div:nth-child(odd){color:var(--muted)}
-.timeline{list-style:none;margin:0;padding:0}
-.timeline li{position:relative;padding:0 0 14px 22px;font-size:14px}
-.timeline li:before{content:"";position:absolute;left:5px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--brand)}
-.timeline li:after{content:"";position:absolute;left:9px;top:17px;bottom:0;width:1px;background:var(--line)}
-.timeline li:last-child:after{display:none}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stepper{display:flex;margin:18px 0 4px}
+.step{flex:1;text-align:center;position:relative;font-size:11.5px;color:#9b9694}
+.step:before{content:"";position:absolute;top:11px;left:-50%;right:50%;height:3px;background:#ece9e7}
+.step:first-child:before{display:none}
+.step .dot{width:24px;height:24px;border-radius:50%;background:#ece9e7;margin:0 auto 6px;position:relative;z-index:1;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700}
+.step.done{color:var(--char)}.step.done .dot{background:var(--green)}.step.done:before{background:var(--green)}
+.step.cur{color:var(--text);font-weight:600}.step.cur .dot{background:var(--orange);box-shadow:0 0 0 5px rgba(243,113,53,.18)}.step.cur:before{background:var(--green)}
+.step.bad .dot{background:var(--red);box-shadow:0 0 0 5px rgba(200,55,45,.15)}
+.notice{padding:12px 14px;border-radius:10px;font-size:13.5px;margin:14px 0 0}
+.notice.ok{background:var(--green-t);color:#087a43}
+.notice.err{background:var(--red-t);color:var(--red)}
+.notice.warn{background:var(--violet-t);color:var(--violet)}
 .actions{display:flex;flex-wrap:wrap;gap:8px}
-.form{background:var(--bg);border-radius:var(--radius);padding:12px 14px;margin-top:10px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.msg{padding:10px 12px;border-radius:8px;font-size:14px;margin:10px 0}
-.msg.err{background:var(--danger-bg);color:var(--danger)}
-.msg.ok{background:var(--brand-2);color:var(--brand)}
-.keybox{background:#fffbea;border:1px solid #f5d77a;border-radius:8px;padding:12px;margin-top:10px}
-.keybox code{display:block;word-break:break-all;font-size:14px;margin:6px 0 10px}
-.login{max-width:400px;margin:12vh auto}
-.login h1{font-size:22px;margin:0 0 4px}
-.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;flex-wrap:wrap}
-.toolbar h1{font-size:20px;margin:0}
-.close{float:right;border:0;font-size:22px;line-height:1;padding:2px 8px}
-@media (max-width:640px){main{padding:12px}.kv{grid-template-columns:1fr}.kv div:nth-child(odd){margin-top:6px}.row2{grid-template-columns:1fr}header nav{margin-left:0}}
+.form{background:#faf9f8;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{position:relative;padding:0 0 16px 26px}
+.timeline li:before{content:"";position:absolute;left:4px;top:5px;width:11px;height:11px;border-radius:50%;background:#fff;border:3px solid var(--orange)}
+.timeline li:first-child:before{border-color:var(--green)}
+.timeline li:after{content:"";position:absolute;left:9px;top:20px;bottom:0;width:2px;background:var(--line)}
+.timeline li:last-child:after{display:none}
+.keybox{background:#fff8f3;border:1px dashed var(--orange);border-radius:12px;padding:14px 16px;margin-top:14px}
+.keybox code{display:block;word-break:break-all;margin:8px 0 12px;font-size:13.5px;color:var(--ink)}
+
+/* Mobile */
+.mtop{display:none}
+@media (max-width:900px){
+  .login{grid-template-columns:1fr}.login .brand{padding:32px 26px;min-height:auto}.login h1{font-size:28px}.login .brand .feats{display:none}
+  .shell{grid-template-columns:1fr}
+  aside{display:none}
+  .mtop{display:flex;align-items:center;gap:10px;background:var(--ink);padding:10px 14px;position:sticky;top:0;z-index:5}
+  .mtop .logo-tile img{height:34px}
+  .mtop nav{display:flex;gap:4px;margin-left:auto}
+  .mtop nav button{background:transparent;border:0;color:#d9d5d3;padding:7px 10px;font-size:13px}
+  .mtop nav button.active{background:rgba(243,113,53,.2);color:#fff}
+  .topbar{padding:16px 16px 0}.topbar h1{font-size:20px}.clock{display:none}
+  main{padding:14px 16px 30px}
+  .kv{grid-template-columns:1fr}.kv div:nth-child(odd){margin-top:6px}.row2{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(3,1fr);gap:8px}.kpi{padding:10px 12px}.kpi .ic{display:none}.kpi .n{font-size:21px}.kpi .l{font-size:11.5px;line-height:1.3}
+  .search{max-width:none;min-width:100%}.panel-head select{flex:1}
+  .db,.dh{padding-left:18px;padding-right:18px}
+}
 </style>
 </head>
 <body>
 
-<section id="loginView" class="login card hidden">
-  <h1>Pace Delivery operations</h1>
-  <p class="muted">Sign in with the Pace admin key.</p>
-  <form id="loginForm">
-    <label for="adminKey">Admin key</label>
-    <input id="adminKey" type="password" autocomplete="current-password" required>
-    <div id="loginErr" class="msg err hidden"></div>
-    <button class="primary" style="margin-top:14px;width:100%">Sign in</button>
-  </form>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21v-2a4 4 0 014-4h4a4 4 0 014 4v2"/><circle cx="9" cy="7" r="4"/><path d="M16 3.1a4 4 0 010 7.8M21 21v-2a4 4 0 00-3-3.9"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4h13v12H1zM14 9h4l4 4v3h-8"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="17.5" cy="18.5" r="2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></symbol>
+  <symbol id="i-return" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-3"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 000-7h-9a3.5 3.5 0 010-7H16"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+</svg>
+
+<section id="loginView" class="login hidden">
+  <div class="brand">
+    <div><span class="logo-tile"><img src="/static/pace-logo.png" alt="PDS Logistics"></span></div>
+    <div>
+      <h1>Card delivery <span>operations</span> console</h1>
+      <p class="lead">Track, dispatch and confirm every debit card delivery for our banking partners, from pickup to verified handover.</p>
+      <div class="feats">
+        <div class="feat"><i><svg width="16" height="16"><use href="#i-shield"/></svg></i><div><b>OTP-verified handover</b><div class="muted" style="color:#a9a4a2">Cards are released only to the right cardholder.</div></div></div>
+        <div class="feat"><i><svg width="16" height="16"><use href="#i-route"/></svg></i><div><b>Real-time tracking</b><div class="muted" style="color:#a9a4a2">Banks are notified instantly at every step.</div></div></div>
+        <div class="feat"><i><svg width="16" height="16"><use href="#i-truck"/></svg></i><div><b>Nationwide coverage</b><div class="muted" style="color:#a9a4a2">All 36 states and the FCT.</div></div></div>
+      </div>
+    </div>
+    <div class="foot">© Pace Delivery Services Limited · Nigeria's most trusted logistics partner</div>
+  </div>
+  <div class="form-side">
+    <form id="loginForm">
+      <h2>Welcome back</h2>
+      <p class="muted" style="margin:0 0 18px">Sign in with your Pace operations key.</p>
+      <label for="adminKey">Operations key</label>
+      <input id="adminKey" type="password" autocomplete="current-password" required placeholder="Paste your key">
+      <div id="loginErr" class="notice err hidden"></div>
+      <button class="primary" style="margin-top:18px;width:100%;padding:12px">Sign in</button>
+      <p class="muted" style="font-size:12px;margin-top:16px">For authorised Pace staff only. Activity is recorded.</p>
+    </form>
+  </div>
 </section>
 
-<div id="appView" class="hidden">
-  <header>
-    <div class="logo">Pace Delivery<small>Card delivery operations</small></div>
-    <nav>
-      <button data-tab="deliveries" class="active">Deliveries</button>
-      <button data-tab="clients">Clients</button>
+<div id="appView" class="shell hidden">
+  <aside>
+    <div><span class="logo-tile"><img src="/static/pace-logo.png" alt="PDS Logistics"></span></div>
+    <div class="org"><b>Pace Delivery Services</b>Card delivery operations</div>
+    <div class="nav-label">Workspace</div>
+    <nav id="sideNav">
+      <button data-tab="deliveries" class="active"><svg><use href="#i-box"/></svg>Deliveries</button>
+      <button data-tab="clients"><svg><use href="#i-users"/></svg>Clients</button>
     </nav>
-    <div class="right"><button id="logoutBtn">Sign out</button></div>
-  </header>
+    <div class="side-foot">
+      <div class="status-dot">All systems operational</div>
+      <button id="logoutBtn">Sign out</button>
+    </div>
+  </aside>
 
-  <main>
+  <div class="content">
+    <div class="mtop">
+      <span class="logo-tile"><img src="/static/pace-logo.png" alt="PDS Logistics"></span>
+      <nav id="mobNav"><button data-tab="deliveries" class="active">Deliveries</button><button data-tab="clients">Clients</button><button id="logoutBtnM">Sign out</button></nav>
+    </div>
+
     <section id="tab-deliveries">
-      <div class="stats" id="stats"></div>
-      <div class="card">
-        <div class="filters">
-          <input id="fSearch" placeholder="Search by delivery ID, bank reference, name or phone">
-          <select id="fStatus"><option value="">All statuses</option></select>
-          <select id="fClient"><option value="">All clients</option></select>
-          <button id="refreshBtn">Refresh</button>
-        </div>
-        <div class="tablewrap">
-          <table>
-            <thead><tr><th>Delivery ID</th><th>Bank reference</th><th>Cardholder</th><th>Phone</th><th>Location</th><th>Status</th><th>Attempts</th><th>Created</th></tr></thead>
-            <tbody id="rows"></tbody>
-          </table>
-        </div>
-        <div id="emptyRows" class="empty hidden">No deliveries match these filters.</div>
-        <div class="pager"><span id="pageInfo" class="muted"></span><button id="prevBtn">Previous</button><button id="nextBtn">Next</button></div>
+      <div class="topbar">
+        <div><h1 id="greet">Deliveries</h1><div class="sub">Every card in motion, across all banking partners.</div></div>
+        <div class="clock" id="clock"></div>
       </div>
+      <main>
+        <div class="kpis" id="stats"></div>
+        <div class="card">
+          <div class="panel-head">
+            <h2>All deliveries</h2>
+            <div class="search"><svg><use href="#i-search"/></svg><input id="fSearch" placeholder="Search ID, reference, name or phone"></div>
+            <select id="fStatus"><option value="">All statuses</option></select>
+            <select id="fClient"><option value="">All clients</option></select>
+            <button id="refreshBtn">Refresh</button>
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Cardholder</th><th>Delivery ID</th><th>Bank reference</th><th>Destination</th><th>Status</th><th>Attempts</th><th>Created</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <div id="emptyRows" class="empty hidden"><b>No deliveries yet</b>New requests from banking partners will appear here.</div>
+          <div class="pager"><span id="pageInfo" class="muted"></span><div><button id="prevBtn">Previous</button><button id="nextBtn">Next</button></div></div>
+        </div>
+      </main>
     </section>
 
     <section id="tab-clients" class="hidden">
-      <div class="toolbar"><h1>Clients</h1></div>
-      <div class="card" style="margin-bottom:16px">
-        <form id="newClientForm" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
-          <div style="flex:1;min-width:220px"><label for="newClientName" style="margin-top:0">Add a client (bank or business)</label><input id="newClientName" placeholder="Business name" required minlength="2"></div>
-          <button class="primary">Create client and API key</button>
-        </form>
-        <div id="clientMsg"></div>
-      </div>
-      <div class="card tablewrap">
-        <table>
-          <thead><tr><th>ID</th><th>Name</th><th>API key starts with</th><th>Webhook</th><th>Status</th><th>Created</th><th></th></tr></thead>
-          <tbody id="clientRows"></tbody>
-        </table>
-      </div>
+      <div class="topbar"><div><h1>Clients</h1><div class="sub">Banks and businesses connected to the Pace API.</div></div></div>
+      <main>
+        <div class="card" style="padding:18px;margin-bottom:18px">
+          <form id="newClientForm" style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">
+            <div style="flex:1;min-width:240px"><label for="newClientName" style="margin-top:0">Onboard a new client</label><input id="newClientName" placeholder="Business name" required minlength="2"></div>
+            <button class="primary">Create client and API key</button>
+          </form>
+          <div id="clientMsg"></div>
+        </div>
+        <div class="card tablewrap">
+          <table>
+            <thead><tr><th>Client</th><th>API key</th><th>Webhook</th><th>Status</th><th>Since</th><th></th></tr></thead>
+            <tbody id="clientRows"></tbody>
+          </table>
+        </div>
+      </main>
     </section>
-  </main>
+  </div>
 </div>
 
 <div id="overlay" class="overlay hidden"><div class="drawer" id="drawer"></div></div>
@@ -152,6 +286,7 @@ tbody tr:hover{background:#f8faf9}
 "use strict";
 const LABELS = {pending:"Pending", picked_up:"Picked up", in_transit:"In transit", out_for_delivery:"Out for delivery",
   delivered:"Delivered", failed_attempt:"Failed attempt", returned:"Returned", cancelled:"Cancelled"};
+const STEPS = ["pending","picked_up","in_transit","out_for_delivery","delivered"];
 const FAIL_REASONS = ["Cardholder not available","Wrong or incomplete address","Phone unreachable","Cardholder refused the card","Could not verify identity","Other"];
 const ID_TYPES = ["NIN","Driver's licence","International passport","Voter's card","Bank ID","Other"];
 const PAGE_SIZE = 25;
@@ -161,10 +296,18 @@ let page = 1, clients = [], searchTimer = null;
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const badge = (s) => `<span class="badge s-${esc(s)}">${esc(LABELS[s] || s)}</span>`;
+const initials = (n) => esc(String(n || "?").trim().split(/\s+/).slice(0,2).map(w => w[0]).join("").toUpperCase());
+const icon = (id, size = 18) => `<svg width="${size}" height="${size}"><use href="#${id}"/></svg>`;
 function fmt(dt){
   if(!dt) return "";
   const s = /[zZ]|[+-]\d\d:?\d\d$/.test(dt) ? dt : dt + "Z";
   return new Date(s).toLocaleString("en-GB",{timeZone:"Africa/Lagos",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+}
+function tick(){
+  const now = new Date();
+  $("clock").textContent = "Lagos · " + now.toLocaleString("en-GB",{timeZone:"Africa/Lagos",weekday:"short",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+  const h = Number(now.toLocaleString("en-GB",{timeZone:"Africa/Lagos",hour:"2-digit",hour12:false}));
+  $("greet").textContent = (h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening");
 }
 function errText(body, status){
   const d = body && body.detail;
@@ -176,7 +319,7 @@ function errText(body, status){
 async function api(path, opts = {}){
   const res = await fetch(path, {...opts, headers:{"X-Admin-Key":adminKey,"Content-Type":"application/json"}});
   let body = null; try { body = await res.json(); } catch(e) {}
-  if(res.status === 401){ signOut("Your admin key was rejected. Sign in again."); throw new Error("Signed out"); }
+  if(res.status === 401){ signOut("Your operations key was rejected. Sign in again."); throw new Error("Signed out"); }
   if(!res.ok) throw new Error(errText(body, res.status));
   return body;
 }
@@ -188,6 +331,7 @@ function showLogin(msg){
 }
 function signOut(msg){ adminKey = ""; sessionStorage.removeItem("paceAdminKey"); closeDrawer(); showLogin(msg); }
 $("logoutBtn").onclick = () => signOut();
+$("logoutBtnM").onclick = () => signOut();
 $("loginForm").onsubmit = async (e) => {
   e.preventDefault();
   adminKey = $("adminKey").value.trim();
@@ -195,15 +339,17 @@ $("loginForm").onsubmit = async (e) => {
   catch(err){ if(err.message !== "Signed out") showLogin(err.message); }
 };
 
-document.querySelectorAll("header nav button").forEach(b => b.onclick = () => {
-  document.querySelectorAll("header nav button").forEach(x => x.classList.toggle("active", x === b));
-  $("tab-deliveries").classList.toggle("hidden", b.dataset.tab !== "deliveries");
-  $("tab-clients").classList.toggle("hidden", b.dataset.tab !== "clients");
-  if(b.dataset.tab === "clients") loadClients(); else refreshAll();
-});
+function switchTab(tab){
+  document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("active", x.dataset.tab === tab));
+  $("tab-deliveries").classList.toggle("hidden", tab !== "deliveries");
+  $("tab-clients").classList.toggle("hidden", tab !== "clients");
+  if(tab === "clients") loadClients(); else refreshAll();
+}
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
 
 async function startApp(){
   $("loginView").classList.add("hidden"); $("appView").classList.remove("hidden");
+  tick(); setInterval(tick, 30000);
   if($("fStatus").options.length === 1)
     for(const [v,l] of Object.entries(LABELS)) $("fStatus").add(new Option(l, v));
   await loadClients(true);
@@ -218,16 +364,18 @@ async function loadStats(){
     const s = await api("/v1/ops/summary" + (cid ? "?client_id=" + encodeURIComponent(cid) : ""));
     const b = s.by_status;
     const cards = [
-      ["", "All deliveries", s.total],
-      ["pending", "Awaiting pickup", b.pending],
-      ["out_for_delivery", "Out for delivery", b.out_for_delivery],
-      ["in_transit", "In transit", b.in_transit + b.picked_up],
-      ["delivered", "Delivered", b.delivered],
-      ["failed_attempt", "Failed attempts", b.failed_attempt],
-      ["returned", "Returned", b.returned],
+      ["", "All deliveries", s.total, "i-box", "#f1eeec", "#373435"],
+      ["pending", "Awaiting pickup", b.pending, "i-clock", "#f1eeec", "#5b5657"],
+      ["in_transit", "In transit", b.in_transit + b.picked_up, "i-route", "#e9effc", "#2457c5"],
+      ["out_for_delivery", "Out for delivery", b.out_for_delivery, "i-truck", "#fdeee6", "#d85a20"],
+      ["delivered", "Delivered", b.delivered, "i-check", "#e3f4eb", "#0a9752"],
+      ["failed_attempt", "Failed attempts", b.failed_attempt, "i-alert", "#fdecea", "#c8372d"],
+      ["returned", "Returned", b.returned, "i-return", "#f1ebfd", "#6941c6"],
     ];
-    $("stats").innerHTML = cards.map(([st,l,n]) => `<div class="stat" data-status="${st}"><div class="n">${n}</div><div class="l">${esc(l)}</div></div>`).join("");
-    $("stats").querySelectorAll(".stat").forEach(el => el.onclick = () => { $("fStatus").value = el.dataset.status; page = 1; loadDeliveries(); });
+    const cur = $("fStatus").value;
+    $("stats").innerHTML = cards.map(([st,l,n,ic,bg,fg]) => `<div class="card kpi${st === cur ? " sel" : ""}" data-status="${st}">
+      <div class="ic" style="background:${bg};color:${fg}">${icon(ic)}</div><div class="n">${n}</div><div class="l">${esc(l)}</div></div>`).join("");
+    $("stats").querySelectorAll(".kpi").forEach(el => el.onclick = () => { $("fStatus").value = el.dataset.status; page = 1; refreshAll(); });
   } catch(e) {}
 }
 
@@ -240,21 +388,24 @@ async function loadDeliveries(){
     const data = await api("/v1/ops/deliveries?" + p);
     $("rows").innerHTML = data.items.map(d => `
       <tr data-id="${esc(d.id)}">
-        <td class="mono">${esc(d.id)}</td><td>${esc(d.bank_reference)}</td><td>${esc(d.cardholder_name)}</td>
-        <td class="muted">${esc(d.cardholder_phone)}</td><td>${esc(d.city)}, ${esc(d.state)}</td>
+        <td><div class="who"><span class="av">${initials(d.cardholder_name)}</span><div><b>${esc(d.cardholder_name)}</b><small>${esc(d.cardholder_phone)}</small></div></div></td>
+        <td class="mono">${esc(d.id)}</td><td>${esc(d.bank_reference)}</td>
+        <td>${esc(d.city)}<div class="muted" style="font-size:12px">${esc(d.state)}</div></td>
         <td>${badge(d.status)}</td><td>${d.attempts}</td><td class="muted">${esc(fmt(d.created_at))}</td>
       </tr>`).join("");
     $("rows").querySelectorAll("tr").forEach(tr => tr.onclick = () => openDelivery(tr.dataset.id));
+    const filtered = $("fStatus").value || $("fClient").value || $("fSearch").value.trim();
+    $("emptyRows").innerHTML = filtered ? "<b>No matches</b>Try a different search or filter." : "<b>No deliveries yet</b>New requests from banking partners will appear here.";
     $("emptyRows").classList.toggle("hidden", data.items.length > 0);
     const pages = Math.max(1, Math.ceil(data.total / PAGE_SIZE));
     $("pageInfo").textContent = `Page ${data.page} of ${pages} · ${data.total} deliveries`;
     $("prevBtn").disabled = page <= 1; $("nextBtn").disabled = page >= pages;
-  } catch(e) { if(e.message !== "Signed out") { $("rows").innerHTML = ""; $("emptyRows").classList.remove("hidden"); $("emptyRows").textContent = e.message; } }
+  } catch(e) { if(e.message !== "Signed out") { $("rows").innerHTML = ""; $("emptyRows").classList.remove("hidden"); $("emptyRows").innerHTML = "<b>Couldn't load deliveries</b>" + esc(e.message); } }
 }
 $("prevBtn").onclick = () => { if(page > 1){ page--; loadDeliveries(); } };
 $("nextBtn").onclick = () => { page++; loadDeliveries(); };
 $("refreshBtn").onclick = refreshAll;
-$("fStatus").onchange = () => { page = 1; loadDeliveries(); };
+$("fStatus").onchange = () => { page = 1; refreshAll(); };
 $("fClient").onchange = () => { page = 1; refreshAll(); };
 $("fSearch").oninput = () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => { page = 1; loadDeliveries(); }, 350); };
 
@@ -262,52 +413,68 @@ function closeDrawer(){ $("overlay").classList.add("hidden"); $("drawer").innerH
 $("overlay").onclick = (e) => { if(e.target === $("overlay")) closeDrawer(); };
 document.addEventListener("keydown", e => { if(e.key === "Escape") closeDrawer(); });
 
+function stepper(d){
+  if(d.status === "returned") return `<div class="notice warn">This card was returned to ${esc(d.return_branch || "the bank")}.</div>`;
+  if(d.status === "cancelled") return `<div class="notice warn">This delivery was cancelled by the bank before pickup.</div>`;
+  const pos = d.status === "failed_attempt" ? 3 : STEPS.indexOf(d.status);
+  return `<div class="stepper">${STEPS.map((s, i) => {
+    let cls = i < pos ? "done" : i === pos ? "cur" : "";
+    if(i === pos && d.status === "failed_attempt") cls = "cur bad";
+    if(d.status === "delivered" && i === pos) cls = "done";
+    const mark = cls.includes("done") ? "✓" : cls.includes("bad") ? "!" : "";
+    const label = i === pos && d.status === "failed_attempt" ? "Attempt failed" : LABELS[s];
+    return `<div class="step ${cls}"><div class="dot">${mark}</div>${esc(label)}</div>`;
+  }).join("")}</div>`;
+}
+
 async function openDelivery(id, notice){
   $("overlay").classList.remove("hidden");
-  $("drawer").innerHTML = `<p class="muted">Loading…</p>`;
+  $("drawer").innerHTML = `<div class="dh"><p class="muted">Loading…</p></div>`;
   let d;
   try { d = await api("/v1/ops/deliveries/" + encodeURIComponent(id)); }
-  catch(e){ $("drawer").innerHTML = `<button class="close" aria-label="Close">×</button><div class="msg err">${esc(e.message)}</div>`; $("drawer").querySelector(".close").onclick = closeDrawer; return; }
+  catch(e){ $("drawer").innerHTML = `<div class="dh"><button class="close" aria-label="Close">×</button><div class="notice err">${esc(e.message)}</div></div>`; $("drawer").querySelector(".close").onclick = closeDrawer; return; }
   const addr = [d.address_line1, d.address_line2, d.landmark ? "Landmark: " + d.landmark : "", [d.city, d.lga].filter(Boolean).join(", "), d.state].filter(Boolean);
   const actions = d.allowed_next.filter(s => s !== "cancelled");
   $("drawer").innerHTML = `
-    <button class="close" aria-label="Close">×</button>
-    <h2>${esc(d.cardholder_name)}</h2>
-    <div class="muted mono">${esc(d.id)}</div>
-    <div style="margin:10px 0">${badge(d.status)} <span class="muted" style="font-size:13px;margin-left:6px">Attempts: ${d.attempts}</span></div>
-    ${notice ? `<div class="msg ok">${esc(notice)}</div>` : ""}
-    <h3>Update status</h3>
-    ${actions.length ? `<div class="actions">${actions.map(s => `<button data-next="${s}" class="${s === "delivered" ? "primary" : s === "returned" ? "danger" : ""}">${esc(LABELS[s])}</button>`).join("")}</div>` : `<p class="muted">This delivery is finished. No further updates.</p>`}
-    <div id="actionForm"></div>
-    <h3>Cardholder</h3>
-    <div class="kv">
-      <div>Phone</div><div>${esc(d.cardholder_phone)}</div>
-      <div>Email</div><div>${esc(d.cardholder_email || "—")}</div>
-      <div>Address</div><div>${addr.map(esc).join("<br>")}</div>
-      <div>Preferred date</div><div>${esc(d.preferred_delivery_date || "Any")}</div>
-      <div>Instructions</div><div>${esc(d.instructions || "—")}</div>
+    <div class="dh">
+      <button class="close" aria-label="Close">×</button>
+      <div class="who"><span class="av" style="width:42px;height:42px;font-size:14px;background:var(--orange-t);color:#b9481a">${initials(d.cardholder_name)}</span>
+      <div><h2>${esc(d.cardholder_name)}</h2><div class="muted mono">${esc(d.id)} · ${esc(d.client_name || "")}</div></div></div>
+      <div style="margin-top:12px">${badge(d.status)} <span class="muted" style="font-size:12.5px;margin-left:6px">Attempts: ${d.attempts}</span></div>
+      ${stepper(d)}
     </div>
-    <h3>Card</h3>
-    <div class="kv">
-      <div>Client</div><div>${esc(d.client_name || d.client_id)}</div>
-      <div>Bank reference</div><div>${esc(d.bank_reference)}</div>
-      <div>Card reference</div><div>${esc(d.card_reference)}</div>
-      <div>Card</div><div>${esc(d.card_type || "Card")} ending ${esc(d.card_last4)}</div>
-      <div>Return to</div><div>${esc(d.return_branch || "The bank")}</div>
-    </div>
-    ${d.proof ? `<h3>Proof of delivery</h3>
-    <div class="kv">
-      <div>Received by</div><div>${esc(d.proof.recipient_name)}</div>
-      <div>ID</div><div>${esc([d.proof.recipient_id_type, d.proof.recipient_id_last4 ? "ending " + d.proof.recipient_id_last4 : ""].filter(Boolean).join(" ") || "—")}</div>
-      <div>OTP verified</div><div>${d.proof.otp_verified ? "Yes" : "No"}</div>
-      <div>Location</div><div>${d.proof.latitude != null ? esc(d.proof.latitude.toFixed(5) + ", " + d.proof.longitude.toFixed(5)) : "—"}</div>
-      <div>Delivered at</div><div>${esc(fmt(d.proof.delivered_at))}</div>
-    </div>` : ""}
-    <h3>Tracking history</h3>
-    <ul class="timeline">${d.events.slice().reverse().map(ev => `
-      <li><div>${badge(ev.status)} <span class="muted" style="font-size:13px">${esc(fmt(ev.created_at))}</span></div>
-      ${ev.note ? `<div>${esc(ev.note)}</div>` : ""}
-      <div class="muted" style="font-size:12px">by ${esc(ev.actor === "client" ? "bank" : ev.actor === "pace_ops" ? "Pace" : ev.actor)}</div></li>`).join("")}</ul>`;
+    <div class="db">
+      ${notice ? `<div class="notice ok">${esc(notice)}</div>` : ""}
+      <div class="sec"><h3>Next step</h3>
+      ${actions.length ? `<div class="actions">${actions.map(s => `<button data-next="${s}" class="${s === "delivered" ? "success" : s === "returned" ? "danger" : s === "failed_attempt" ? "" : "primary"}">${s === "delivered" ? "Confirm delivery" : "Mark " + esc(LABELS[s].toLowerCase())}</button>`).join("")}</div>` : `<p class="muted" style="margin:0">This delivery is complete. No further updates.</p>`}
+      <div id="actionForm"></div></div>
+      <div class="sec"><h3>Cardholder</h3><div class="box kv">
+        <div>Phone</div><div>${esc(d.cardholder_phone)}</div>
+        <div>Email</div><div>${esc(d.cardholder_email || "—")}</div>
+        <div>Address</div><div>${addr.map(esc).join("<br>")}</div>
+        <div>Preferred date</div><div>${esc(d.preferred_delivery_date || "Any day")}</div>
+        <div>Instructions</div><div>${esc(d.instructions || "—")}</div>
+      </div></div>
+      <div class="sec"><h3>Card</h3><div class="box kv">
+        <div>Client</div><div>${esc(d.client_name || d.client_id)}</div>
+        <div>Bank reference</div><div>${esc(d.bank_reference)}</div>
+        <div>Card reference</div><div>${esc(d.card_reference)}</div>
+        <div>Card</div><div>${esc(d.card_type || "Card")} ending ${esc(d.card_last4)}</div>
+        <div>Return to</div><div>${esc(d.return_branch || "The bank")}</div>
+      </div></div>
+      ${d.proof ? `<div class="sec"><h3>Proof of delivery</h3><div class="box kv" style="border-color:#bfe5cf;background:#f6fbf8">
+        <div>Received by</div><div><b>${esc(d.proof.recipient_name)}</b></div>
+        <div>ID checked</div><div>${esc([d.proof.recipient_id_type, d.proof.recipient_id_last4 ? "ending " + d.proof.recipient_id_last4 : ""].filter(Boolean).join(" ") || "—")}</div>
+        <div>OTP verified</div><div>${d.proof.otp_verified ? `<span style="color:var(--green);font-weight:600">Yes</span>` : "No"}</div>
+        <div>GPS location</div><div>${d.proof.latitude != null ? esc(d.proof.latitude.toFixed(5) + ", " + d.proof.longitude.toFixed(5)) : "—"}</div>
+        <div>Delivered at</div><div>${esc(fmt(d.proof.delivered_at))}</div>
+      </div></div>` : ""}
+      <div class="sec"><h3>Tracking history</h3>
+      <ul class="timeline">${d.events.slice().reverse().map(ev => `
+        <li><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${badge(ev.status)} <span class="muted" style="font-size:12.5px">${esc(fmt(ev.created_at))}</span></div>
+        ${ev.note ? `<div style="margin-top:4px">${esc(ev.note)}</div>` : ""}
+        <div class="muted" style="font-size:12px">by ${esc(ev.actor === "client" ? "bank" : ev.actor === "pace_ops" ? "Pace operations" : ev.actor)}</div></li>`).join("")}</ul></div>
+    </div>`;
   $("drawer").querySelector(".close").onclick = closeDrawer;
   $("drawer").querySelectorAll("[data-next]").forEach(b => b.onclick = () => showActionForm(d, b.dataset.next));
 }
@@ -316,7 +483,7 @@ function showActionForm(d, next){
   let fields = "";
   if(next === "delivered") fields = `
     <div class="row2">
-      <div><label for="aOtp">Delivery code (OTP) from cardholder</label><input id="aOtp" inputmode="numeric" maxlength="6" pattern="\\d{6}" required placeholder="6 digits"></div>
+      <div><label for="aOtp">Delivery code from cardholder</label><input id="aOtp" inputmode="numeric" maxlength="6" pattern="\\d{6}" required placeholder="6-digit code"></div>
       <div><label for="aName">Received by (full name)</label><input id="aName" required value="${esc(d.cardholder_name)}"></div>
       <div><label for="aIdType">ID checked</label><select id="aIdType"><option value="">None</option>${ID_TYPES.map(t => `<option>${esc(t)}</option>`).join("")}</select></div>
       <div><label for="aIdLast4">Last 4 characters of ID</label><input id="aIdLast4" maxlength="4"></div>
@@ -325,12 +492,12 @@ function showActionForm(d, next){
     <label for="aReason">Reason</label><select id="aReason">${FAIL_REASONS.map(r => `<option>${esc(r)}</option>`).join("")}</select>`;
   $("actionForm").innerHTML = `
     <form class="form" id="statusForm">
-      <strong>Mark as ${esc(LABELS[next].toLowerCase())}</strong>
+      <b>${next === "delivered" ? "Confirm delivery" : "Mark as " + esc(LABELS[next].toLowerCase())}</b>
       ${fields}
       <label for="aNote">Note (optional)</label><textarea id="aNote" rows="2" maxlength="500"></textarea>
-      <label style="display:flex;gap:8px;align-items:center;color:var(--text)"><input type="checkbox" id="aGps" style="width:auto"> Attach my current location</label>
-      <div id="aErr" class="msg err hidden"></div>
-      <div class="actions" style="margin-top:10px"><button class="primary" id="aSubmit">Confirm</button><button type="button" id="aCancel">Cancel</button></div>
+      <label style="display:flex;gap:8px;align-items:center;color:var(--text);font-weight:400"><input type="checkbox" id="aGps" style="width:auto"> Attach my current GPS location</label>
+      <div id="aErr" class="notice err hidden"></div>
+      <div class="actions" style="margin-top:12px"><button class="${next === "delivered" ? "success" : "primary"}" id="aSubmit">Confirm</button><button type="button" id="aCancel">Cancel</button></div>
     </form>`;
   $("aCancel").onclick = () => $("actionForm").innerHTML = "";
   $("statusForm").onsubmit = async (e) => {
@@ -351,7 +518,7 @@ function showActionForm(d, next){
         if(pos){ body.latitude = pos.coords.latitude; body.longitude = pos.coords.longitude; }
       }
       await api("/v1/ops/deliveries/" + encodeURIComponent(d.id) + "/status", {method:"POST", body: JSON.stringify(body)});
-      openDelivery(d.id, "Status updated to " + LABELS[next].toLowerCase() + ". The bank has been notified.");
+      openDelivery(d.id, "Updated to " + LABELS[next].toLowerCase() + ". The bank has been notified.");
       refreshAll();
     } catch(err){
       if(err.message === "Signed out") return;
@@ -368,26 +535,26 @@ async function loadClients(quiet){
     $("fClient").innerHTML = `<option value="">All clients</option>` + clients.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
     $("fClient").value = cur;
     $("clientRows").innerHTML = clients.length ? clients.map(c => `
-      <tr style="cursor:default"><td>${c.id}</td><td>${esc(c.name)}</td><td class="mono">${esc(c.api_key_prefix)}…</td>
-      <td class="muted">${c.webhook_url ? "Set" : "Not set"}</td>
+      <tr style="cursor:default"><td><div class="who"><span class="av" style="background:var(--orange-t);color:#b9481a">${initials(c.name)}</span><div><b>${esc(c.name)}</b><small>Client #${c.id}</small></div></div></td>
+      <td class="mono">${esc(c.api_key_prefix)}…</td>
+      <td class="muted">${c.webhook_url ? "Connected" : "Not set"}</td>
       <td>${c.is_active ? `<span class="badge s-delivered">Active</span>` : `<span class="badge s-failed_attempt">Blocked</span>`}</td>
       <td class="muted">${esc(fmt(c.created_at))}</td>
-      <td>${c.is_active ? `<button class="danger" data-block="${c.id}">Block</button>` : `<button data-unblock="${c.id}">Unblock</button>`}</td></tr>`).join("")
-      : `<tr><td colspan="7" class="empty">No clients yet.</td></tr>`;
+      <td style="text-align:right">${c.is_active ? `<button class="danger" data-block="${c.id}">Block access</button>` : `<button data-unblock="${c.id}">Restore access</button>`}</td></tr>`).join("")
+      : `<tr><td colspan="6" class="empty"><b>No clients yet</b>Onboard your first bank above.</td></tr>`;
     $("clientRows").querySelectorAll("[data-block]").forEach(b => b.onclick = async () => {
-      const c = clients.find(x => x.id == b.dataset.block);
-      if(!confirmInline(b, "Block " + c.name + "?")) return;
-      await api(`/v1/ops/clients/${c.id}/deactivate`, {method:"POST"}); loadClients();
+      if(!confirmInline(b)) return;
+      await api(`/v1/ops/clients/${b.dataset.block}/deactivate`, {method:"POST"}); loadClients();
     });
     $("clientRows").querySelectorAll("[data-unblock]").forEach(b => b.onclick = async () => {
       await api(`/v1/ops/clients/${b.dataset.unblock}/activate`, {method:"POST"}); loadClients();
     });
-  } catch(e){ if(!quiet && e.message !== "Signed out") $("clientMsg").innerHTML = `<div class="msg err">${esc(e.message)}</div>`; }
+  } catch(e){ if(!quiet && e.message !== "Signed out") $("clientMsg").innerHTML = `<div class="notice err">${esc(e.message)}</div>`; }
 }
-function confirmInline(btn, text){
+function confirmInline(btn){
   if(btn.dataset.armed){ return true; }
   btn.dataset.armed = "1"; btn.textContent = "Click again to confirm";
-  setTimeout(() => { if(btn.isConnected){ delete btn.dataset.armed; btn.textContent = "Block"; } }, 4000);
+  setTimeout(() => { if(btn.isConnected){ delete btn.dataset.armed; btn.textContent = "Block access"; } }, 4000);
   return false;
 }
 $("newClientForm").onsubmit = async (e) => {
@@ -396,11 +563,11 @@ $("newClientForm").onsubmit = async (e) => {
   try {
     const c = await api("/v1/ops/clients", {method:"POST", body: JSON.stringify({name})});
     $("newClientName").value = "";
-    $("clientMsg").innerHTML = `<div class="keybox"><strong>${esc(c.name)} created.</strong> Copy this API key now. It will not be shown again.
-      <code class="mono" id="newKey">${esc(c.api_key)}</code><button type="button" id="copyKey">Copy key</button></div>`;
+    $("clientMsg").innerHTML = `<div class="keybox"><b>${esc(c.name)} is ready.</b> Copy this API key now. For security it won't be shown again.
+      <code class="mono" id="newKey">${esc(c.api_key)}</code><button type="button" class="primary" id="copyKey">Copy key</button></div>`;
     $("copyKey").onclick = async () => { try { await navigator.clipboard.writeText(c.api_key); $("copyKey").textContent = "Copied"; } catch(err){ $("copyKey").textContent = "Select and copy the key above"; } };
     loadClients();
-  } catch(err){ if(err.message !== "Signed out") $("clientMsg").innerHTML = `<div class="msg err">${esc(err.message)}</div>`; }
+  } catch(err){ if(err.message !== "Signed out") $("clientMsg").innerHTML = `<div class="notice err">${esc(err.message)}</div>`; }
 };
 
 if(adminKey) api("/v1/ops/summary").then(startApp).catch(err => { if(err.message !== "Signed out") showLogin(err.message); });

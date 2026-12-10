@@ -4,6 +4,7 @@ from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.responses import FileResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
 
 from .database import Base, engine
 from .routers import deliveries, ops, reports, webhook_settings
@@ -49,6 +50,7 @@ def health():
 
 
 _DASHBOARD = Path(__file__).parent / "static" / "dashboard.html"
+app.mount("/static", StaticFiles(directory=Path(__file__).parent / "static"), name="static")
 
 
 @app.get("/", include_in_schema=False)
